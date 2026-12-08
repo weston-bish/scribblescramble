@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #242424;
+  background: #fffdf8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.navbar {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  color: #292929;
+}
+
+.logo svg {
+  color: #f47752;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+}
+
+.hero {
+  max-width: 800px;
+  margin: 100px auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff0e9;
+  color: #e46d48;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(48px, 8vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin: 28px 0 20px;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #f47752;
+}
+
+.hero p {
+  color: #777;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 570px;
+  margin: 0 auto;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.primary-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #f47752;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 32px;
+  font-weight: 700;
+  box-shadow: 0 5px 0 #d85e3b;
+}
+
+.primary-button:hover {
+  background: #e96b47;
+}
+
+.join-container {
+  display: flex;
+  width: 100%;
+  max-width: 330px;
+  border: 1px solid #e8e4dd;
+  border-radius: 12px;
+  padding: 5px;
+  background: white;
+}
+
+.join-container input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 10px;
+  background: transparent;
+}
+
+.join-button {
+  background: #292929;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.hero-footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    margin-top: 65px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+}
