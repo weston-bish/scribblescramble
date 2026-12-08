@@ -18,6 +18,10 @@ export default function Home() {
                     <Pencil size={24} />
                     <span>Scribble Scramble</span>
                 </div>
+
+                <Link to="/rooms" className="nav-link">
+                    Browse Rooms
+                </Link>
             </nav>
 
             <section className="hero">
@@ -39,7 +43,7 @@ export default function Home() {
                 misunderstandings. Grab some friends and
                 see how badly things can get lost in translation.
                 </p>
-                
+
                 <div className="actions">
                     <button className="primary-button">
                         <Pencil size={18} />
