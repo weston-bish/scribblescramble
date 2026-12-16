@@ -5,9 +5,28 @@ import { Pencil, Users, ArrowRight } from "lucide-react";
 export default function Home() {
     const [roomCode, setRoomCode] = useState("");
 
-    function handleCreateRoom() {
-	    // Logic to create the room
-	    console.log(`Creating room with code: roomCode`);
+    async function createRoom() {
+	    try {
+		    const response = await fetch("http://localhost:8000/rooms", {
+			    method: "POST",
+			    // ...
+		    });
+
+		    if (!response.ok) {
+			    throw new Error(`Response status: ${response.status}`);
+		    }
+
+		    const result = await response.json();
+		    console.log(result);
+
+		    setRoomCode(result.room_code);
+
+		    console.log(`Creating room with code: ${roomCode}`);
+
+	    } catch (error) {
+		    console.error(error.message);
+	    }
+
     }
 
     function handleJoinRoom() {
@@ -51,7 +70,7 @@ export default function Home() {
 
                 <div className="actions">
                     <button className="primary-button"
-		    onClick={handleCreateRoom}>
+		    onClick={createRoom}>
                         <Pencil size={18} />
                         Create a room
                     </button>
