@@ -5,6 +5,11 @@ import { Pencil, Users, ArrowRight } from "lucide-react";
 export default function Home() {
     const [roomCode, setRoomCode] = useState("");
 
+    function handleCreateRoom() {
+	    // Logic to create the room
+	    console.log(`Creating room with code: roomCode`);
+    }
+
     function handleJoinRoom() {
         if (!roomCode.trim()) return;
         // Logic to join the room using the roomCode
@@ -45,7 +50,8 @@ export default function Home() {
                 </p>
 
                 <div className="actions">
-                    <button className="primary-button">
+                    <button className="primary-button"
+		    onClick={handleCreateRoom}>
                         <Pencil size={18} />
                         Create a room
                     </button>
