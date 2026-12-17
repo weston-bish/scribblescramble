@@ -28,12 +28,11 @@ export default function Home() {
 		    const result = await response.json();
 		    console.log(result);
 
-		    console.log(`Creating room with code: ${roomCode}`);
+		    console.log(`Created room with code: ${result.room_code}`);
 
 		    navigate(`/room/${result.room_code}`, {
 			    state: {
 				    playerId: result.player_id,
-				    room: result.room
 			    }
 		    });
 	    } catch (error) {
@@ -42,10 +41,39 @@ export default function Home() {
 
     }
 
-    function handleJoinRoom() {
+    async function joinRoom() {
         if (!roomCode.trim()) return;
+
         // Logic to join the room using the roomCode
-        console.log(`Joining room with code: ${roomCode}`);
+	try {
+		const response = await fetch(`http://localhost:8000/rooms/${roomCode}`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify({
+				room_code: roomCode,
+				player_name: playerName
+			})
+		});
+
+		if (!response.ok) {
+			throw new Error(`Response status: ${response.status}`);
+		}
+
+		const result = await response.json();
+		console.log(result);
+
+		console.log(`Joining room with code: ${roomCode}`);
+
+		navigate(`/room/${roomCode}`, {
+			state: {
+				playerId: result.player_id,
+			}
+		});
+	} catch (error) {
+		console.error(error.message);
+	}
     }
 
     return (
@@ -107,7 +135,7 @@ export default function Home() {
 
                         <button
                         className="join-button"
-                        onClick={handleJoinRoom}
+                        onClick={joinRoom}
                         >
                         <ArrowRight size={20} />
                         </button>

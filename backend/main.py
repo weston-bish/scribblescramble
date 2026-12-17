@@ -28,7 +28,11 @@ rooms = {}
 
 # Request models
 class CreateRoomRequest(BaseModel):
-    player_name:str
+    player_name: str
+
+class JoinRoomRequest(BaseModel):
+    room_code: str
+    player_name: str
 
 
 
@@ -68,11 +72,47 @@ async def createRoom(request: CreateRoomRequest):
 
     return {
             "room_code": room_code,
-            "player_id": player_id,
-            "room": rooms[room_code]
+            "player_id": player_id
     }
 
-# @app.post("/rooms/join")
+# join room
+@app.post("/rooms/{room_code}")
+async def joinRoom(request: JoinRoomRequest):
+    room_code = request.room_code.upper().strip()
+
+    if room_code not in rooms:
+        raise HTTPException(
+                status_code=404,
+                detail="Room not found"
+        )
+
+    room = rooms[room_code]
+
+    if room["status"] != "waiting":
+        raise HTTPException(
+                status_code=400,
+                detail="Game has already started"
+                )
+
+    if not request.player_name.strip():
+        raise HTTPException(
+                status_code=400,
+                detail="Player name cannot be empty"
+                )
+
+    player_id = str(uuid.uuid4())
+
+    new_player = {
+        "player_id": player_id,
+        "player_name": request.player_name.strip()
+    }
+
+    room["players"].append(new_player)
+
+    return {
+        "message": "Successfully joined room",
+        "player_id": player_id
+    }
 
 # get room
 @app.get("/rooms/{room_code}")
