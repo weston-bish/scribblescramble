@@ -74,6 +74,18 @@ async def createRoom(request: CreateRoomRequest):
 
 # @app.post("/rooms/join")
 
-# @app.get("/rooms/{code}")
+# get room
+@app.get("/rooms/{room_code}")
+async def getRoom(room_code: str):
+    room_code = room_code.upper().strip()
+
+    if room_code not in rooms:
+        raise HTTPException(
+                status_code=404,
+                detail="Room not found"
+        )
+
+    return rooms[room_code]
+
 
 # @app.get("/rooms/{code}/start")

@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Pencil, Users, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function Home() {
     const [roomCode, setRoomCode] = useState("");
     const [playerName, setPlayerName] = useState("");
     const [playerId, setPlayerId] = useState("");
+    const navigate = useNavigate();
 
     async function createRoom() {
 	    try {
@@ -26,11 +28,14 @@ export default function Home() {
 		    const result = await response.json();
 		    console.log(result);
 
-		    setRoomCode(result.room_code);
-		    setPlayerId(result.player_id);
-
 		    console.log(`Creating room with code: ${roomCode}`);
 
+		    navigate(`/room/${result.room_code}`, {
+			    state: {
+				    playerId: result.player_id,
+				    room: result.room
+			    }
+		    });
 	    } catch (error) {
 		    console.error(error.message);
 	    }
