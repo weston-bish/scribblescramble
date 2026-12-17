@@ -44,6 +44,15 @@ export default function Lobby() {
 
 	useEffect(() => {
 		getRoom();
+
+		// Polling. May switch to WebSockets later.
+		const interval = setInterval(() => {
+			getRoom();
+		}, 2000);
+
+		// Cleanup when component unmounts
+		return () => clearInterval(interval);
+
 	}, [roomCode]);
 
   	console.log(`room code: ${roomCode}, player id: ${playerId}, isHost: ${isHost}`);
