@@ -1,8 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-import string
-import secrets
 
+from pydantic import BaseModel
+
+import secrets
+import string
+import uuid
 
 app = FastAPI()
 
@@ -21,6 +24,14 @@ app.add_middleware(
 # temporary room storage to be replaced with a database
 rooms = {}
 
+
+
+# Request models
+class CreateRoomRequest(BaseModel):
+    player_name:str
+
+
+
 def generate_room_code():
     characters = string.ascii_uppercase + string.digits
 
@@ -30,14 +41,39 @@ def generate_room_code():
         if code not in rooms:
             return code
 
+
+
+@app.get("/")
+async def home():
+    return {"message": "Hello World"}
+
 @app.post("/rooms")
-async def createRoom():
+async def createRoom(request: CreateRoomRequest):
+
     room_code = generate_room_code()
+
+    player_id = str(uuid.uuid4())
 
     rooms[room_code] = {
             "room_code": room_code,
-            "players": [],
+            "host_id": player_id,
+            "players": [
+                {
+                    "player_id": player_id,
+                    "player_name": request.player_name
+                }
+            ],
             "status": "waiting"
     }
 
-    return rooms[room_code]
+    return {
+            "room_code": room_code,
+            "player_id": player_id,
+            "room": rooms[room_code]
+    }
+
+# @app.post("/rooms/join")
+
+# @app.get("/rooms/{code}")
+
+# @app.get("/rooms/{code}/start")

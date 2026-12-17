@@ -4,12 +4,19 @@ import { Pencil, Users, ArrowRight } from "lucide-react";
 
 export default function Home() {
     const [roomCode, setRoomCode] = useState("");
+    const [playerName, setPlayerName] = useState("");
+    const [playerId, setPlayerId] = useState("");
 
     async function createRoom() {
 	    try {
 		    const response = await fetch("http://localhost:8000/rooms", {
 			    method: "POST",
-			    // ...
+			    headers: {
+				    "Content-Type": "application/json"
+			    },
+			    body: JSON.stringify({
+				    player_name: playerName
+			    })
 		    });
 
 		    if (!response.ok) {
@@ -20,6 +27,7 @@ export default function Home() {
 		    console.log(result);
 
 		    setRoomCode(result.room_code);
+		    setPlayerId(result.player_id);
 
 		    console.log(`Creating room with code: ${roomCode}`);
 
@@ -69,6 +77,14 @@ export default function Home() {
                 </p>
 
                 <div className="actions">
+	            <input
+		    type="text"
+		    placeholder="Username"
+		    value={playerName}
+		    onChange={(e) => setPlayerName(e.target.value)}
+		    maxLength={15}
+		    />
+
                     <button className="primary-button"
 		    onClick={createRoom}>
                         <Pencil size={18} />
