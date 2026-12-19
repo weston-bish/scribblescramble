@@ -38,9 +38,39 @@ export default function Lobby() {
 
    	}
 
-	async function startGame() {
-		return;
-	}
+
+        async function startGame() {
+	    try {
+		    const response = await fetch("http://localhost:8000/rooms/{room_code/start}", {
+			    method: "POST",
+			    headers: {
+				    "Content-Type": "application/json"
+			    },
+			    body: JSON.stringify({
+				    payer_id: playerId
+			    })
+		    });
+
+		    if (!response.ok) {
+			    throw new Error(`Response status: ${response.status}`);
+		    }
+
+		    const result = await response.json();
+		    console.log(result);
+
+		    console.log(`Starting game`);
+
+		    navigate(`/room/${result.room_code}`, {
+			    state: {
+				    playerId: result.player_id,
+			    }
+		    });
+	    } catch (error) {
+		    console.error(error.message);
+	    }
+
+        }
+
 
 	useEffect(() => {
 		getRoom();

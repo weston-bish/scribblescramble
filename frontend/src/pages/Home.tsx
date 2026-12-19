@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 export default function Home() {
     const [roomCode, setRoomCode] = useState("");
     const [playerName, setPlayerName] = useState("");
-    const [playerId, setPlayerId] = useState("");
     const navigate = useNavigate();
 
     async function createRoom() {
